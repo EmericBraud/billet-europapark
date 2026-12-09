@@ -22,9 +22,17 @@ h1{font-size:2rem;margin:.2em 0}
 #cd div{background:#ffffff22;border-radius:12px;padding:10px 14px;min-width:70px}
 #cd strong{display:block;font-size:1.8rem}
 .ref{font-size:.85rem;opacity:.8}
+#intro{position:fixed;inset:0;z-index:10;background:#1b2a6b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .8s;text-align:center;padding:24px}
+#intro.out{opacity:0;pointer-events:none}
+#intro button{font-size:1.3rem;padding:16px 28px;border:0;border-radius:40px;background:#ffd400;color:#1b2a6b;font-weight:700;cursor:pointer}
+#num{font-size:9rem;font-weight:800;display:none;animation:pop 1s infinite}
+@keyframes pop{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.2);opacity:.2}}
+.conf{position:fixed;top:-2rem;font-size:1.8rem;z-index:11;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
 </head>
 <body>
+<div id="intro"><div id="gift"><div style="font-size:4rem">🎁</div><h2>J'ai une surprise pour toi…</h2><button id="go">Ouvrir</button></div><div id="num"></div></div>
 <main>
 <div class="star">🎢⭐</div>
 <h1>Surprise ! Les Tibous partent à Europa-Park</h1>
@@ -47,6 +55,13 @@ const t=new Date('2027-05-21T00:00:00');
 function tick(){let d=Math.max(0,t-new Date());const j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
 document.getElementById('cd').innerHTML=[[j,'jours'],[h,'h'],[m,'min'],[s,'s']].map(([v,l])=>`<div><strong>${v}</strong>${l}</div>`).join('')}
 tick();setInterval(tick,1000);
+
+document.getElementById('go').onclick=()=>{
+const n=document.getElementById('num');document.getElementById('gift').style.display='none';n.style.display='block';
+let c=3;n.textContent=c;
+const iv=setInterval(()=>{c--;if(c>0){n.textContent=c;return}clearInterval(iv);n.textContent='🎢';
+setTimeout(()=>{document.getElementById('intro').classList.add('out');confetti()},700)},1000)};
+function confetti(){const e=['🎉','⭐','🎢','✨','🎈'];for(let i=0;i<60;i++){const d=document.createElement('span');d.className='conf';d.textContent=e[i%5];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2+Math.random()*3)+'s';d.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}}
 </script>
 </body>
 </html>
