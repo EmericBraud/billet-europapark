@@ -7,11 +7,13 @@
 <title>Surprise Europa-Park 🎢</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(160deg,#1b2a6b,#6a1b6b);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:24px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(160deg,#1b2a6bcc,#6a1b6bcc),url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Europa-Park_%28Rust%29.jpg/1920px-Europa-Park_%28Rust%29.jpg') center/cover fixed;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:24px}
 main{max-width:520px;width:100%;text-align:center}
 h1{font-size:2rem;margin:.2em 0}
 .star{font-size:3rem}
 .card{background:#fff;color:#222;border-radius:18px;padding:20px;margin:18px 0;text-align:left;box-shadow:0 10px 30px #0006}
+.hotel{height:170px;border-radius:12px;margin-bottom:8px;background:url('https://upload.wikimedia.org/wikipedia/commons/d/db/EUROPA_PARK_Resort_%22Santa_Isabel_%22-_El_Andaluz%22-%22_Castillo_Alcazar%22._-_panoramio.jpg') center/cover}
+.credit{font-size:.7rem;opacity:.7}.credit a{color:#fff}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
 .row:last-child{border:0}
 .row b{color:#6a1b6b;white-space:nowrap}
@@ -29,6 +31,7 @@ h1{font-size:2rem;margin:.2em 0}
 <p>Rust, Allemagne</p>
 <div id="cd"></div>
 <div class="card">
+<div class="hotel" role="img" aria-label="Hôtel Santa Isabel"></div>
 <div class="row"><b>Arrivée</b><span>Vendredi 21 mai 2027</span></div>
 <div class="row"><b>Départ</b><span>Dimanche 23 mai 2027</span></div>
 <div class="row"><b>Hôtel</b><span>Santa Isabel<br>1 chambre Standard</span></div>
@@ -37,6 +40,7 @@ h1{font-size:2rem;margin:.2em 0}
 <div class="row"><b>Parc</b><span>2 × 2 jours Europa-Park<br>(jour au choix durant le séjour)</span></div>
 </div>
 <p class="ref">Réservation n° H15147826 · confirmée le 07.12.2026</p>
+<p class="credit">Photos : Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Europa-Park_(Rust).jpg">parc</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:EUROPA_PARK_Resort_%22Santa_Isabel_%22-_El_Andaluz%22-%22_Castillo_Alcazar%22._-_panoramio.jpg">hôtel</a> (CC BY 3.0)</p>
 </main>
 <script>
 const t=new Date('2027-05-21T00:00:00');
